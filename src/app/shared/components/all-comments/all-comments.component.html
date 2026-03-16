@@ -1,0 +1,130 @@
+<section>
+  @if (!isLoading) {
+  @if (commentList.length) {
+  @for (comment of commentList.slice(1); track comment._id) {
+  <div class="flex justify-between">
+    <div class="mx-4 mb-4 rounded-2xl border border-slate-200 bg-slate-50 p-3">
+      <!-- <p class="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">Top Comment</p> -->
+      <div class="flex items-start gap-2">
+        <img alt="Profile Picture" class="h-8 w-8 rounded-full object-cover" [src]="comment.commentCreator.photo" />
+        <div class="min-w-0 flex-1 rounded-2xl bg-white px-3 py-2">
+          <p class="truncate text-xs font-bold text-slate-900">
+            {{ comment.commentCreator.name }}
+          </p>
+          <p class="mt-0.5 whitespace-pre-wrap text-sm text-slate-700">{{ comment.content }}</p>
+          <p class="text-xs text-gray-400 underline hover:text-black hover:cursor-pointer transition">
+            {{ comment.createdAt | date:'short' }}
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="relative" data-comment-menu-root="true">
+      <button class="rounded-full p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-ellipsis" aria-hidden="true">
+          <circle cx="12" cy="12" r="1"></circle>
+          <circle cx="19" cy="12" r="1"></circle>
+          <circle cx="5" cy="12" r="1"></circle>
+        </svg>
+      </button>
+      <div
+        class="absolute right-0 z-20 mt-1 w-32 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+        <button
+          class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-pencil" aria-hidden="true">
+            <path
+              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+            </path>
+            <path d="m15 5 4 4"></path>
+          </svg>
+          Edit
+        </button>
+        <button
+          class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50"><svg
+            xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true">
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Delete
+        </button>
+      </div>
+    </div> -->
+  </div>
+  }
+  } @else {
+  <div class="rounded-2xl border border-slate-200 px-4 py-8 text-center my-2">
+    <div
+      class="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#eef3ff] text-[#1877f2]">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-message-circle" aria-hidden="true">
+        <path
+          d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719">
+        </path>
+      </svg>
+    </div>
+    <p class="text-lg font-extrabold text-slate-800">No comments yet</p>
+    <p class="mt-1 text-sm font-medium text-slate-500">Be the first to comment.</p>
+  </div>
+  }
+
+  <div
+    class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 focus-within:border-[#c7dafc] focus-within:bg-white"
+    data-comment-mention-root="true">
+    <form (submit)="createComment($event)">
+      <textarea [formControl]="commentValue" placeholder="Write Your Comment..."
+        class="w-full resize-none bg-transparent px-2 py-1.5 text-sm leading-5 border-0 outline-none focus:outline-none focus:ring-0">
+        </textarea>
+      <div class="mt-1 flex items-center justify-between">
+        <div class="flex items-center gap-1">
+          <label
+            class="inline-flex cursor-pointer items-center justify-center rounded-full p-2 text-slate-500 transition hover:bg-slate-200 hover:text-emerald-600"><svg
+              xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-image" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+              <circle cx="9" cy="9" r="2"></circle>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+            </svg>
+            <input aria-label="file" class="hidden" type="file" />
+          </label>
+          <button aria-label="emoji" type="button"
+            class="inline-flex items-center justify-center rounded-full p-2 text-slate-500 transition hover:bg-slate-200 hover:text-amber-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-smile" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" x2="9.01" y1="9" y2="9"></line>
+              <line x1="15" x2="15.01" y1="9" y2="9"></line>
+            </svg>
+          </button>
+        </div>
+        <button aria-label="Add comment"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-sm transition hover:bg-[#166fe5] disabled:cursor-not-allowed disabled:bg-[#9ec5ff] disabled:opacity-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-send-horizontal" aria-hidden="true">
+            <path
+              d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z">
+            </path>
+            <path d="M6 12h16"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+  }
+
+
+
+
+</section>
