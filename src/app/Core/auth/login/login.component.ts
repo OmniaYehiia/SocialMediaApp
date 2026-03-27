@@ -8,7 +8,6 @@ import {
 } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
-import { log } from 'node:console';
 
 @Component({
   selector: 'app-login',
